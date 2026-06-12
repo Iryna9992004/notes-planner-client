@@ -1,0 +1,14 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
+  <app-base-input
+    label="Email"
+    placeholder="you@example.com"
+    [control]="registerForm.controls.email"
+  />
+  <app-base-input
+    label="Password"
+    placeholder="Create a password"
+    [control]="registerForm.controls.password"
+  />
+
+  <app-base-button type="submit" text="Create account" />
+</form>

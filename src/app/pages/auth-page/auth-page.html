@@ -1,0 +1,55 @@
+<div class="flex min-h-screen w-full bg-white">
+  <!-- Left: form -->
+  <div class="flex w-full flex-col justify-center px-6 py-12 sm:px-12 lg:w-1/2 lg:px-20">
+    <div class="mx-auto w-full max-w-sm">
+      <div class="mb-10">
+        <div class="mb-6 flex items-center gap-2 text-emerald-700">
+          <span class="text-2xl">🌿</span>
+          <span class="text-lg font-semibold tracking-tight">Notes</span>
+        </div>
+        <h1 class="text-3xl font-semibold tracking-tight text-gray-900">
+          {{ currentAuthType$() === 'register' ? 'Create your account' : 'Welcome back' }}
+        </h1>
+        <p class="mt-2 text-sm text-gray-500">
+          {{ currentAuthType$() === 'register' ? 'Start capturing your thoughts in seconds.' : 'Sign
+          in to continue to your notes.' }}
+        </p>
+      </div>
+
+      @if(currentAuthType$() === 'register'){
+      <app-register-form />
+      } @else {
+      <app-login-form />
+      } @if(currentAuthType$() === 'login'){
+      <p class="mt-8 text-center text-sm text-gray-500">
+        Already have an account?
+        <button
+          (click)="setAuthType('login')"
+          class="font-medium text-emerald-700 transition hover:text-emerald-800 hover:underline"
+        >
+          Login
+        </button>
+      </p>
+      } @else {
+      <p class="mt-8 text-center text-sm text-gray-500">
+        Don't have an account?
+        <button
+          (click)="setAuthType('register')"
+          class="font-medium text-emerald-700 transition hover:text-emerald-800 hover:underline"
+        >
+          Register
+        </button>
+      </p>
+      }
+    </div>
+  </div>
+
+  <div class="relative hidden lg:block lg:w-1/2">
+    <img
+      alt="Monstera leaves"
+      src="/images/login-side-picture.png"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/30 to-transparent"></div>
+  </div>
+</div>
