@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NotesService } from '../../../services/notes-service';
 
 @Component({
@@ -9,8 +9,20 @@ import { NotesService } from '../../../services/notes-service';
 })
 export class Note {
   noteForm = new FormGroup({
-    title: new FormControl<string>('', { nonNullable: true }),
-    description: new FormControl<string>('', { nonNullable: true }),
+    title: new FormControl<string>('', { nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(50)
+      ]
+     }),
+    description: new FormControl<string>('', { nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(2000)
+      ]
+     }),
   });
 
   notesService = inject(NotesService);
